@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NYC Building Check — Open Violations by Address</title>
+  <meta name="description" content="Type a NYC address and see its open HPD, DOB and ECB/OATH violations, pulled live from NYC Open Data.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>NYC Building Check</h1>
+    <p class="tagline">Open HPD, DOB and ECB/OATH violations for any NYC building — live from NYC Open Data.</p>
+  </header>
+
+  <main>
+    <form id="search-form" class="search" autocomplete="off">
+      <label for="address">Building address</label>
+      <div class="search-row">
+        <input id="address" name="address" type="text" required
+               placeholder="e.g. 350 5th Avenue, Manhattan"
+               aria-describedby="address-hint">
+        <button type="submit" id="search-button">Check building</button>
+      </div>
+      <p id="address-hint" class="hint">Include the house number, street, and borough or ZIP code. Try:
+        <button type="button" class="example" data-address="350 5th Avenue, Manhattan">350 5th Avenue, Manhattan</button>
+        <button type="button" class="example" data-address="1 Centre Street, Manhattan">1 Centre Street, Manhattan</button>
+      </p>
+    </form>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="candidates"></div>
+    <section id="results" hidden></section>
+  </main>
+
+  <footer>
+    <p>
+      Data: <a href="https://data.cityofnewyork.us/Housing-Development/Housing-Maintenance-Code-Violations/wvxf-dwi5">HPD violations (wvxf-dwi5)</a>,
+      <a href="https://data.cityofnewyork.us/Housing-Development/DOB-Violations/3h2n-5cm9">DOB violations (3h2n-5cm9)</a>,
+      <a href="https://data.cityofnewyork.us/Housing-Development/DOB-ECB-Violations/6bgk-3dad">ECB violations (6bgk-3dad)</a>;
+      address lookup via <a href="https://geosearch.planninglabs.nyc/">NYC GeoSearch</a>.
+    </p>
+    <p>Open Data can lag agency systems. This is a triage aid, not an official record — verify before relying on it for a transaction or legal matter.</p>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
